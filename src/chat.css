@@ -1,0 +1,146 @@
+.chat {
+  position: fixed;
+  right: clamp(16px, 2.3vw, 40px);
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 10;
+}
+.chat-launcher, .chat form button {
+  display: grid;
+  place-items: center;
+  color: white;
+  background: var(--ink);
+  border-radius: 50%;
+}
+.chat-launcher {
+  width: 56px;
+  height: 56px;
+  font-size: 28px;
+  box-shadow: 0 4px 18px #143d3826;
+}
+.chat-launcher:hover, .chat form button:hover { background: var(--accent) }
+.chat-icon {
+  width: 24px;
+  height: 21px;
+  border-radius: 11px;
+  border: 2px solid currentColor;
+  position: relative;
+}
+.chat-icon::before {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 1px;
+  width: 7px;
+  height: 7px;
+  background: inherit;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: skewY(-25deg);
+}
+.chat-icon::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  top: 7px;
+  left: 9px;
+  background: white;
+  box-shadow: -5px 0 white, 5px 0 white;
+}
+#studio-chat {
+  position: absolute;
+  right: 0;
+  bottom: 70px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(370px, 100vw - 32px);
+  height: min(510px, var(--visible-height, 100dvh) - 112px);
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 16px 60px #143d3826;
+  animation: reveal .25s ease-out;
+}
+.chat-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--ink);
+  color: white;
+}
+.chat-heading strong { display: block; font: 28px/1 var(--serif); letter-spacing: -.04em }
+.chat-heading span { display: block; font-size: 12px; color: #c4dfd5; margin-top: 5px }
+.chat-heading button { width: 40px; height: 40px; font-size: 24px }
+.chat-heading button:focus-visible { outline-color: #f8f3e3 }
+.chat-history { padding: 20px 16px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin }
+.chat-history p {
+  width: fit-content;
+  max-width: 90%;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.chat-history .assistant { background: #e5efe9; color: var(--ink); border-radius: 14px 14px 14px 3px }
+.chat-history .visitor { margin-left: auto; background: var(--ink); color: white; border-radius: 14px 14px 3px 14px }
+.chat-options { display: flex; flex-wrap: wrap; gap: 8px }
+.chat-options button {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.chat-options button:hover, .chat-options .chat-action { color: white; background: var(--ink) }
+.chat form {
+  padding: 12px 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+}
+.chat input { margin: 0; min-width: 0; border: 0; padding: 8px; font-size: 16px }
+.chat form button { flex: 0 0 38px; height: 38px; font-size: 20px }
+.chat form button:disabled { background: #d4e0da; color: #536860; cursor: default }
+@media (max-width: 760px) {
+  .chat { right: 16px; bottom: max(14px, env(safe-area-inset-bottom)) }
+  .chat-launcher { width: 48px; height: 48px }
+  .footer-bottom { padding-right: 56px }
+  .controls { padding-right: 52px }
+  .chat:has(#studio-chat) .chat-launcher { visibility: hidden }
+  #studio-chat {
+    position: fixed; inset: var(--visible-top, 0px) 0 auto; width: 100%; height: var(--visible-height, 100dvh);
+    border: none; border-radius: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .chat-heading { padding-top: max(16px, env(safe-area-inset-top)) }
+  .chat-heading button { width: 44px; height: 44px }
+  .chat-options button { min-height: 44px }
+  body:has(#studio-chat) { overflow: hidden }
+}
+@media (max-width: 380px) {
+  .chat { right: 10px; bottom: max(10px, env(safe-area-inset-bottom)) }
+  .controls { padding-right: 42px }
+}
+@media (max-width: 320px) {
+  .controls { padding-right: 0; padding-bottom: 70px }
+  .chat-history { padding: 12px }
+  .chat-options { gap: 6px }
+  .chat-options button { padding: 9px 10px }
+}
+@media (max-height: 500px) {
+  .chat-heading { padding: 8px 14px }
+  .chat form { padding: 6px 12px }
+  .chat-history { padding: 10px 14px }
+  #studio-chat { height: calc(var(--visible-height, 100dvh) - 24px); bottom: 0 }
+  .chat:has(#studio-chat) .chat-launcher { visibility: hidden }
+}
+@media (max-width: 760px) and (max-height: 500px) {
+  #studio-chat { height: var(--visible-height, 100dvh) }
+}
